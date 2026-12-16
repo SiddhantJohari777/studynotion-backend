@@ -65,3 +65,24 @@ exports.updateSection = async (req,res)=>{
        });
     }
 };
+
+exports.deleteSection = async (req,res)=>{
+    try {
+        //get id assuming that we are sending ID in params
+        const {sectionId}= req.params
+        //use findby id and delete
+        await Section.findByIdAndDelete(sectionId);
+        //TODO: do we need to delete the entry from the course schema ??
+        //return response 
+        return res.status(200).json({
+            success:true,
+            message:"Section Deleted Successfully",
+        })
+    } catch (error) {
+        return res.status(500).json({
+        success:false,
+        message:"Unable to create Section,please try again",
+        error:error.message,
+       });
+    }
+}
